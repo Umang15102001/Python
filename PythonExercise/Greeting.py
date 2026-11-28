@@ -1,4 +1,5 @@
 Username= input("Please enter your username followed by a space: ") 
+
 def greet_user_By_Slicing(username):
     spaceCharcount = username.find(" ");
     firstname = username[0:spaceCharcount]

@@ -42,3 +42,11 @@
 
 # numbner3 = 12345
 # print(f"Formatted number with leading zeros: {numbner3:%}")
+
+
+
+name = "Umang"
+height = 2.333
+
+s = "Name: {0},height: {1:.2f}".format(name,height)
+print(s)
