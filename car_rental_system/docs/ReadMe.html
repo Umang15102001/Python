@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ReadMe - DriveSmart Pro</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+  line-height: 1.52;
+  font-size: 10.5pt;
+  margin: 0;
+}
+.cover {
+  border-top: 6px solid #1d4ed8;
+  padding: 26px 24px 20px 24px;
+  background: #f8fafc;
+  border-radius: 6px;
+  margin-bottom: 22px;
+}
+.cover .badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  font-weight: 700;
+  font-size: 9pt;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.cover h1 { margin: 0 0 8px 0; font-size: 21pt; color: #0f172a; }
+.cover p { margin: 3px 0; color: #475569; font-size: 10pt; }
+h2 {
+  color: #1e3a8a;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 4px;
+  margin-top: 22px;
+  font-size: 14pt;
+  page-break-after: avoid;
+}
+h3 { color: #0f766e; margin-top: 14px; font-size: 11.5pt; page-break-after: avoid; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 9.5pt;
+}
+th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+tr:nth-child(even) td { background: #f8fafc; }
+code {
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 9pt;
+  color: #0f172a;
+}
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 8.8pt;
+  overflow-x: auto;
+}
+.callout {
+  background: #f0fdfa;
+  border-left: 4px solid #0d9488;
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: 0 6px 6px 0;
+}
+.diagram-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px;
+  margin: 14px 0;
+  background: #ffffff;
+  page-break-inside: avoid;
+  text-align: center;
+}
+.diagram-card svg { max-width: 100%; height: auto; }
+.caption { font-size: 9pt; color: #475569; margin-top: 6px; font-style: italic; }
+.page-break { page-break-before: always; }
+ul, ol { margin: 6px 0 10px 0; padding-left: 22px; }
+li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="badge">MSE800 PROFESSIONAL SOFTWARE ENGINEERING — USER &amp; PROGRAMMER DOCUMENTATION</div>
+  <h1>ReadMe &amp; User Documentation</h1>
+  <p><strong>System:</strong> DriveSmart Pro — Object-Oriented Car Rental System (v1.0.0)</p>
+  <p><strong>Programme:</strong> Master of Software Engineering (Level 8) | Yoobee College of Creative Innovation</p>
+  <p><strong>Developer:</strong> Janvi Ramani | <strong>License:</strong> MIT</p>
+</div>
+<h1 id="drivesmart-pro--object-oriented-car-rental-system">DriveSmart
+Pro — Object-Oriented Car Rental System</h1>
+<p><strong>Programme:</strong> Master of Software Engineering<br />
+<strong>Course:</strong> MSE800 Professional Software Engineering (Level
+8, 30 Credits)<br />
+<strong>Assessment:</strong> Assignment 1 — Object-Oriented Programming
+Assignment</p>
+<hr />
+<h2 id="1-system-overview">1. System Overview</h2>
+<p><strong>DriveSmart Pro</strong> is a modular, layered Object-Oriented
+Car Rental System engineered in Python 3 with an interactive
+<strong>Tkinter Desktop GUI</strong> and an embedded
+<strong>SQLite</strong> database. It streamlines vehicle fleet
+administration and customer rental workflows while eliminating manual
+paperwork errors.</p>
+<h3 id="key-capabilities">Key Capabilities</h3>
+<ul>
+<li><strong>User Management &amp; RBAC (<code>User</code>,
+<code>Customer</code>, <code>Admin</code>)</strong>: Salted
+PBKDF2-HMAC-SHA256 authentication, customer self-registration, and
+strict role-based permission checks separating Customer and Admin
+actions.</li>
+<li><strong>Car Management (<code>CarService</code>,
+<code>CarRepository</code>)</strong>: Persistent SQLite database storing
+<code>ID</code>, <code>make</code>, <code>model</code>,
+<code>year</code>, <code>mileage</code>, <code>available_now</code>,
+<code>min_rent_period</code>, <code>max_rent_period</code>,
+<code>daily_rate</code>, <code>category</code>, <code>fuel_type</code>,
+<code>eco_score</code>, and telemetry service thresholds. Admins can
+add, update, and delete car records safely.</li>
+<li><strong>Rental Booking &amp; Dynamic Pricing
+(<code>BookingService</code>, <code>PricingStrategy</code>)</strong>:
+Customers can filter/inspect available cars, select rental dates, choose
+optional add-ons, preview itemized fee calculations (base rate, weekend
+demand surge, multi-day &amp; loyalty discounts, GST), and submit
+reservations.</li>
+<li><strong>Rental Management</strong>: Admins review pending requests,
+approve or reject bookings with comments, and complete vehicle
+returns.</li>
+<li><strong>Innovative Features (Task 2)</strong>:
+<ol type="1">
+<li><strong>Smart Eco &amp; Budget Vehicle Recommender</strong>: Ranks
+bookable vehicles by trip-duration fit, daily budget efficiency,
+category match, and sustainability <code>eco_score</code>.</li>
+<li><strong>IoT-Simulated Odometer Telemetry &amp; Predictive
+Maintenance</strong>: Automatically flags vehicles due for scheduled
+maintenance upon crossing <code>service_interval_km</code> and alerts
+Admins via the Observer event bus.</li>
+<li><strong>Smart Waitlist &amp; Event Notifications
+(<code>RentalEventBus</code>)</strong>: Customers can watch unavailable
+vehicles and receive automatic alerts when bookings are
+approved/rejected or a watched car returns to service.</li>
+</ol></li>
+</ul>
+<hr />
+<h2 id="2-configuration--installation-guide-for-users--programmers">2.
+Configuration &amp; Installation Guide (For Users &amp;
+Programmers)</h2>
+<h3 id="option-a-running-the-release-build-executable-end-users">Option
+A: Running the Release Build Executable (End Users)</h3>
+<ol type="1">
+<li>Extract <code>Release_Build.zip</code>.</li>
+<li>On <strong>macOS</strong>, double-click
+<code>DriveSmartPro_CarRental.app</code> (if Gatekeeper prompts on an
+unsigned local build, right-click → <strong>Open</strong> →
+<strong>Open</strong>).</li>
+<li>The application automatically initializes its SQLite database at
+<code>~/.drivesmart_car_rental/car_rental.db</code> and seeds demo
+Customer, Admin, and Fleet records on first launch.</li>
+</ol>
+<h3 id="option-b-running-from-source-programmers--cross-platform">Option
+B: Running from Source (Programmers / Cross-Platform)</h3>
+<ol type="1">
+<li><strong>Prerequisites</strong>: Python <strong>3.11 or
+higher</strong> with <code>tkinter</code> support (bundled with standard
+macOS/Windows Python installers; on Debian/Ubuntu run
+<code>sudo apt install python3-tk</code>).</li>
+<li><strong>Navigate to the project root</strong>:
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> car_rental_system</span></code></pre></div></li>
+<li><strong>Create and activate a virtual environment</strong>:
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate        <span class="co"># macOS / Linux</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># .venv\Scripts\activate         # Windows PowerShell</span></span></code></pre></div></li>
+<li><strong>Install development, test, and build dependencies</strong>
+(the core runtime uses only the Python Standard Library):
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span></code></pre></div></li>
+<li><strong>Launch the application</strong>:
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.main</span></code></pre></div></li>
+<li><strong>Run the automated test suite &amp; linter</strong>:
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pytest</span> <span class="at">-v</span> <span class="at">--cov</span><span class="op">=</span>src <span class="at">--cov-report</span><span class="op">=</span>term-missing</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruff</span> check src tests</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ruff</span> format <span class="at">--check</span> src tests</span></code></pre></div></li>
+<li><strong>Rebuild the Release Executable</strong>:
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/build_release.py</span></code></pre></div>
+This outputs <code>submission/Release_Build.zip</code>.</li>
+</ol>
+<hr />
+<h2 id="3-step-by-step-operating-guide">3. Step-by-Step Operating
+Guide</h2>
+<h3 id="demo-accounts-pre-seeded-on-first-launch">Demo Accounts
+(Pre-seeded on First Launch)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Username</th>
+<th style="text-align: left;">Password</th>
+<th style="text-align: left;">Privileges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Customer</strong></td>
+<td style="text-align: left;"><code>customer</code></td>
+<td style="text-align: left;"><code>CustomerPass123!</code></td>
+<td style="text-align: left;">Browse fleet, get quotes, create/cancel
+bookings, use Recommender, join Waitlist</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Admin</strong></td>
+<td style="text-align: left;"><code>admin</code></td>
+<td style="text-align: left;"><code>AdminPassword123!</code></td>
+<td style="text-align: left;">Add/Update/Delete cars,
+Approve/Reject/Complete bookings, resolve maintenance alerts</td>
+</tr>
+</tbody>
+</table>
+<p><em>(The login screen also includes <strong>Fill Demo
+Customer</strong> and <strong>Fill Demo Admin</strong> shortcut
+buttons.)</em></p>
+<h3 id="customer-workflow">Customer Workflow</h3>
+<ol type="1">
+<li><strong>Sign In or Register</strong>: Sign in with an existing
+account or open the <strong>Create Customer Account</strong> tab to
+register a new customer profile.</li>
+<li><strong>Browse &amp; Book Cars</strong>: Filter by make/model,
+category, or availability. Select a car to inspect its full details,
+enter <code>Start Date</code> / <code>End Date</code>
+(<code>YYYY-MM-DD</code>), enter your Driver License number, select any
+add-ons, click <strong>Calculate Quote</strong> to review the itemized
+<code>FeeBreakdown</code>, and click <strong>Confirm
+Booking</strong>.</li>
+<li><strong>Smart Recommender</strong>: Enter your trip duration,
+maximum daily budget, and preferred category, then click <strong>Find
+Best Matches</strong> to view scored recommendations and transfer a
+match straight to booking.</li>
+<li><strong>My Bookings &amp; Alerts</strong>: Track
+<code>PENDING</code> / <code>APPROVED</code> / <code>REJECTED</code> /
+<code>COMPLETED</code> bookings, cancel <code>PENDING</code> bookings if
+needed, join waitlists on unavailable vehicles, and view Observer
+notifications.</li>
+</ol>
+<h3 id="administrator-workflow">Administrator Workflow</h3>
+<ol type="1">
+<li><strong>Fleet Management (Cars)</strong>: Add new vehicles, select
+an existing row to edit attributes or availability, delete vehicles
+(blocked safely if active <code>APPROVED</code> bookings exist), or
+click <strong>Complete Service</strong> to clear a telemetry maintenance
+flag.</li>
+<li><strong>Rental Booking Requests</strong>: Filter requests (e.g.,
+<code>PENDING</code>), then click <strong>Approve Request</strong>,
+<strong>Reject Request</strong> (with reason), or <strong>Complete
+Return (+Mileage)</strong> to log return odometer kilometres and award
+customer loyalty points.</li>
+<li><strong>Telemetry &amp; Admin Alerts</strong>: Review real-time
+fleet health summary and automated IoT maintenance alerts.</li>
+</ol>
+<hr />
+<h2 id="4-project-file-inventory--purpose">4. Project File Inventory
+&amp; Purpose</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File / Directory</th>
+<th style="text-align: left;">Purpose in System Architecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>src/main.py</code></td>
+<td style="text-align: left;">Application entry point initializing
+<code>AppContext</code> and launching the Tkinter GUI event loop.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/app_context.py</code></td>
+<td style="text-align: left;">Dependency-injection container wiring the
+Singleton DB, EventBus observers, repositories, and services.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/config.py</code></td>
+<td style="text-align: left;">Centralized constants (fee rates, tax,
+maintenance thresholds, PBKDF2 iterations, OS-aware DB path).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/exceptions.py</code></td>
+<td style="text-align: left;">Domain exception hierarchy
+(<code>AuthenticationError</code>, <code>AuthorizationError</code>,
+<code>ValidationError</code>, <code>NotFoundError</code>,
+<code>ConflictError</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/models/enums.py</code></td>
+<td style="text-align: left;"><code>StrEnum</code> definitions for
+<code>UserRole</code>, <code>BookingStatus</code>,
+<code>CarCategory</code>, and <code>EventType</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/models/user.py</code></td>
+<td style="text-align: left;">Abstract <code>User</code> base class plus
+<code>Customer</code> and <code>Admin</code> subclasses with
+encapsulated attributes and RBAC permissions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/models/car.py</code></td>
+<td style="text-align: left;"><code>Car</code> entity encapsulating all
+required vehicle fields, rent-period validation, and telemetry service
+checks.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/models/booking.py</code></td>
+<td style="text-align: left;"><code>Booking</code> entity and immutable
+<code>FeeBreakdown</code> value object.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/models/notification.py</code></td>
+<td style="text-align: left;"><code>Notification</code> and
+<code>WaitlistEntry</code> dataclasses used by Observer
+notifications.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/patterns/db_manager.py</code></td>
+<td style="text-align: left;"><strong>Singleton</strong> thread-safe
+SQLite connection manager, performance indexes, and schema migration
+registry.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/patterns/user_factory.py</code></td>
+<td style="text-align: left;"><strong>Factory Method</strong>
+(<code>UserCreator</code>, <code>CustomerCreator</code>,
+<code>AdminCreator</code>, <code>UserFactory</code>) decoupling user
+instantiation by role.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/patterns/observer.py</code></td>
+<td style="text-align: left;"><strong>Observer</strong>
+(<code>RentalEventBus</code> +
+<code>CustomerNotificationObserver</code>,
+<code>WaitlistNotificationObserver</code>,
+<code>FleetMaintenanceObserver</code>).</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/patterns/pricing_strategy.py</code></td>
+<td style="text-align: left;"><strong>Strategy</strong>
+(<code>PricingStrategy</code> interface,
+<code>StandardPricingStrategy</code>,
+<code>SmartDynamicPricingStrategy</code>).</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/repositories/base_repository.py</code></td>
+<td style="text-align: left;">Shared repository base providing access to
+the Singleton SQLite connection.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/repositories/user_repository.py</code></td>
+<td style="text-align: left;">SQLite persistence and
+<code>UserFactory</code>-backed hydration for <code>Customer</code> and
+<code>Admin</code> records.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/repositories/car_repository.py</code></td>
+<td style="text-align: left;">CRUD operations and indexed dynamic
+filtering queries for <code>Car</code> records.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/repositories/booking_repository.py</code></td>
+<td style="text-align: left;">Booking persistence, joined display
+queries, and date-range overlap conflict detection.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/repositories/notification_repository.py</code></td>
+<td style="text-align: left;">Persistence for user notifications and
+vehicle waitlist entries.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/services/auth_service.py</code></td>
+<td style="text-align: left;">Registration, salted PBKDF2-HMAC-SHA256
+verification, login, and RBAC permission guards.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/services/car_service.py</code></td>
+<td style="text-align: left;">Admin car CRUD, active-booking delete
+protection, customer browsing, and telemetry/waitlist triggers.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/services/booking_service.py</code></td>
+<td style="text-align: left;">Quote generation, booking validation,
+admin approve/reject/complete workflows, and loyalty point awards.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/services/innovation_service.py</code></td>
+<td style="text-align: left;">Smart eco/budget recommender, waitlist
+subscription, and maintenance resolution workflows.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>src/services/seed_service.py</code></td>
+<td style="text-align: left;">Idempotent first-run database seeder
+creating demo users and 6 realistic fleet vehicles.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/ui/app_ui.py</code></td>
+<td style="text-align: left;">Main window shell coordinating session
+state, top status bar, and role-specific dashboards.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/ui/auth_view.py</code></td>
+<td style="text-align: left;">Sign In and Customer Registration Tkinter
+views with demo credential quick-fill buttons.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/ui/customer_view.py</code></td>
+<td style="text-align: left;">Customer portal (Browse &amp; Book, Smart
+Recommender, My Bookings, Notifications &amp; Waitlist).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src/ui/admin_view.py</code></td>
+<td style="text-align: left;">Admin portal (Fleet Management CRUD,
+Booking Approvals/Returns, Telemetry &amp; Admin Alerts).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tests/conftest.py</code></td>
+<td style="text-align: left;">Pytest fixtures providing isolated
+in-memory SQLite <code>AppContext</code> instances per test.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>tests/test_auth_service.py</code></td>
+<td style="text-align: left;">Unit/integration tests for registration,
+login, password hashing, and RBAC enforcement.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>tests/test_car_service.py</code></td>
+<td style="text-align: left;">Tests for admin car CRUD, rent-period
+validation, search filters, and delete protection.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>tests/test_booking_service.py</code></td>
+<td style="text-align: left;">Tests for booking creation, overlap
+prevention, approval/rejection, cancellation, and completion.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>tests/test_pricing_and_patterns.py</code></td>
+<td style="text-align: left;">Tests verifying Singleton, Factory Method,
+Seeder, and Pricing Strategy calculations.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>tests/test_innovation_service.py</code></td>
+<td style="text-align: left;">Tests verifying Smart Recommender ranking,
+IoT telemetry alerts, and waitlist notifications.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>scripts/build_release.py</code></td>
+<td style="text-align: left;">Automated PyInstaller packager producing
+<code>submission/Release_Build.zip</code>.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>scripts/prepare_submission.py</code></td>
+<td style="text-align: left;">Copies clean project source, tests,
+scripts, and docs into <code>submission/Source_Code/</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>docs/diagrams.py</code> &amp;
+<code>docs/diagrams/</code></td>
+<td style="text-align: left;">Generates vector-sharp SVG architectural,
+Use Case, Class, and Sequence UML diagrams.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>docs/generate_docs.py</code></td>
+<td style="text-align: left;">Compiles <code>ReadMe.pdf</code>,
+<code>Design_and_Architecture.pdf</code>, and
+<code>Maintenance_and_Support.pdf</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pyproject.toml</code> /
+<code>requirements.txt</code></td>
+<td style="text-align: left;">Project metadata, Ruff lint/formatting
+rules, Pytest config, and package dependencies.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LICENSE</code></td>
+<td style="text-align: left;">Full text of the MIT License.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-licensing-terms">5. Licensing Terms</h2>
+<p>This project is released under the <strong>MIT License</strong> (see
+<a href="./LICENSE">LICENSE</a>).<br />
+Permission is granted, free of charge, to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software,
+subject to preserving the copyright and permission notices, provided "AS
+IS" without warranty.</p>
+<hr />
+<h2 id="6-known-bugs-issues--limitations">6. Known Bugs, Issues &amp;
+Limitations</h2>
+<ol type="1">
+<li><strong>Single-Desktop Local Persistence</strong>: SQLite runs
+locally on the host machine
+(<code>~/.drivesmart_car_rental/car_rental.db</code> for the release
+executable). Multi-branch real-time synchronization requires migrating
+to a centralized client-server database (e.g., PostgreSQL) as outlined
+in <code>Maintenance_and_Support.pdf</code>.</li>
+<li><strong>Date Input Format</strong>: Rental <code>Start Date</code>
+and <code>End Date</code> fields require ISO format
+(<code>YYYY-MM-DD</code>); an invalid format raises a clear validation
+dialog rather than providing a visual calendar pop-up widget
+(intentionally avoided to eliminate third-party Tkinter binary
+dependencies in the standalone executable).</li>
+<li><strong>macOS Gatekeeper Notice on Unsigned Release Binary</strong>:
+Because the release build is locally compiled without an Apple Developer
+notarization certificate, first-time execution on another macOS machine
+may require right-click → <strong>Open</strong> to bypass
+Gatekeeper.</li>
+<li><strong>Simulated IoT Telemetry</strong>: Odometer progression is
+captured at rental return rather than streamed from live OBD-II hardware
+sensors.</li>
+</ol>
+<hr />
+<h2 id="7-credits">7. Credits</h2>
+<ul>
+<li><strong>Developer:</strong> Janvi Ramani</li>
+<li><strong>Programme:</strong> Master of Software Engineering — Yoobee
+College of Creative Innovation</li>
+<li><strong>Course:</strong> MSE800 Professional Software Engineering
+(Level 8)</li>
+<li><strong>Technologies Used:</strong> Python 3.14, Tkinter
+(<code>ttk</code>), SQLite 3, Pytest, Ruff, PyInstaller</li>
+</ul>
+
+</body>
+</html>
