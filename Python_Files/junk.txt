@@ -1,0 +1,6 @@
+Hi this is a test document
+We're saving it as a junk text
+we would like to test reading
+and
+writing a 
+document

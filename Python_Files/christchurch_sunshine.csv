@@ -1,0 +1,12 @@
+Name,Agent Number,Network Number,Latitude (dec.deg),Longitude (dec.deg),Height (m),Position Precision,Additional Field
+Christchurch Aero,4843,H32451,-43.493,172.537,37,G,N/A
+Note: Position precision code G means derived from a grid reference.
+
+Sunshine: Daily
+Station,Date(NZST),Time(NZST),Amount(Hrs),Period(Hrs),Frq
+Christchurch Aero,20100101,2259,9.9,24,D
+Christchurch Aero,20100102,2259,7.1,24,D
+Christchurch Aero,20100103,2259,1.8,24,D
+Christchurch Aero,20100104,2259,9.7,24,D
+
+Copyright NIWA 2010 Subject to NIWA's Terms and Conditions
