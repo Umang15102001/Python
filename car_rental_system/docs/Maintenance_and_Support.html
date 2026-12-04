@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Maintenance and Support - DriveSmart Pro</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+  line-height: 1.52;
+  font-size: 10.5pt;
+  margin: 0;
+}
+.cover {
+  border-top: 6px solid #1d4ed8;
+  padding: 26px 24px 20px 24px;
+  background: #f8fafc;
+  border-radius: 6px;
+  margin-bottom: 22px;
+}
+.cover .badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  font-weight: 700;
+  font-size: 9pt;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.cover h1 { margin: 0 0 8px 0; font-size: 21pt; color: #0f172a; }
+.cover p { margin: 3px 0; color: #475569; font-size: 10pt; }
+h2 {
+  color: #1e3a8a;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 4px;
+  margin-top: 22px;
+  font-size: 14pt;
+  page-break-after: avoid;
+}
+h3 { color: #0f766e; margin-top: 14px; font-size: 11.5pt; page-break-after: avoid; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 9.5pt;
+}
+th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+tr:nth-child(even) td { background: #f8fafc; }
+code {
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 9pt;
+  color: #0f172a;
+}
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 8.8pt;
+  overflow-x: auto;
+}
+.callout {
+  background: #f0fdfa;
+  border-left: 4px solid #0d9488;
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: 0 6px 6px 0;
+}
+.diagram-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px;
+  margin: 14px 0;
+  background: #ffffff;
+  page-break-inside: avoid;
+  text-align: center;
+}
+.diagram-card svg { max-width: 100%; height: auto; }
+.caption { font-size: 9pt; color: #475569; margin-top: 6px; font-style: italic; }
+.page-break { page-break-before: always; }
+ul, ol { margin: 6px 0 10px 0; padding-left: 22px; }
+li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="badge">MSE800 PROFESSIONAL SOFTWARE ENGINEERING — TASK 3</div>
+  <h1>Software Evolution: Maintenance &amp; Support Plan</h1>
+  <p><strong>System:</strong> DriveSmart Pro — Object-Oriented Car Rental System (v1.0.0)</p>
+  <p><strong>Programme:</strong> Master of Software Engineering (Level 8) | Yoobee College of Creative Innovation</p>
+  <p><strong>Author:</strong> Janvi Ramani | <strong>Learning Outcome:</strong> LO2 (GPO4)</p>
+</div>
+
+<h2>1. Software Maintenance Strategy</h2>
+<p>
+  Long-lived enterprise software spends 60–80% of its lifecycle cost in post-release evolution. To keep
+  <strong>DriveSmart Pro</strong> reliable as fleet size, pricing rules, and integrations grow, maintenance
+  is governed across all four IEEE 14764 maintenance categories:
+</p>
+
+<table>
+  <thead>
+    <tr><th>Category</th><th>Trigger / Scope</th><th>Operational Process in DriveSmart Pro</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Corrective</strong></td>
+      <td>Production defects, UI validation bugs, or edge-case booking conflicts</td>
+      <td>Issues are triaged by severity (P1–P4). P1/P2 defects trigger a dedicated <code>hotfix/*</code> branch from the latest release tag, require a failing regression test in <code>tests/</code> before patching, and ship as a <code>PATCH</code> release.</td>
+    </tr>
+    <tr>
+      <td><strong>Adaptive</strong></td>
+      <td>OS updates (macOS/Windows), Python 3.15+ upgrades, or external API changes</td>
+      <td>Business logic relies strictly on Python Standard Library primitives and repository interfaces, isolating external changes (e.g., migrating SQLite to PostgreSQL or integrating a live OBD-II telematics REST API) to <code>src/repositories/</code> and <code>src/patterns/db_manager.py</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Perfective</strong></td>
+      <td>Performance tuning, dynamic pricing refinements, or UX improvements</td>
+      <td>Quarterly performance audits review SQLite <code>EXPLAIN QUERY PLAN</code> outputs on indexed columns (<code>idx_bookings_car_dates</code>) and refine recommender weights or pricing rules via new <code>PricingStrategy</code> implementations.</td>
+    </tr>
+    <tr>
+      <td><strong>Preventive</strong></td>
+      <td>Technical debt reduction, static analysis, and dependency hygiene</td>
+      <td>Automated CI checks run <code>ruff check</code>, <code>ruff format --check</code>, and <code>pytest --cov=src</code> on every pull request. Code coverage thresholds (&ge;85% on core services) prevent structural decay.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Workflow for Updates, Bug Fixes, and New Feature Additions</h3>
+<ol>
+  <li><strong>Defect Triage &amp; Bug Fixes:</strong> Log defect with reproduction steps &rarr; assign SLA (P1 Critical: 24h; P2 High: 3 days; P3 Medium: next sprint) &rarr; write failing unit test &rarr; implement minimal fix &rarr; run full <code>pytest</code> &amp; <code>ruff</code> gate &rarr; tag patch release.</li>
+  <li><strong>New Feature Additions:</strong> Author lightweight design RFC &rarr; extend domain interfaces/patterns (e.g., add a new <code>PricingStrategy</code> or <code>EventObserver</code> without editing existing services) &rarr; add forward SQLite migration if schema changes &rarr; update <code>README.md</code> and automated tests &rarr; release under a <code>MINOR</code> version bump.</li>
+  <li><strong>Security &amp; Dependency Updates:</strong> Audit <code>requirements.txt</code> quarterly, rebuild standalone executables via <code>scripts/build_release.py</code>, and smoke-test the extracted release artifact before distribution.</li>
+</ol>
+
+<h2>2. Versioning Strategy</h2>
+<p>
+  DriveSmart Pro enforces <strong>Semantic Versioning 2.0.0 (<code>MAJOR.MINOR.PATCH</code>)</strong>
+  synchronized across <code>pyproject.toml</code>, <code>src/__init__.py</code>, <code>src/config.py</code>,
+  Git release tags (<code>v1.0.0</code>), and <code>CHANGELOG.md</code>.
+</p>
+<table>
+  <thead>
+    <tr><th>Segment</th><th>When Incremented</th><th>DriveSmart Pro Example</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>MAJOR (X.0.0)</strong></td><td>Incompatible database schema breaks, removed public service signatures, or major platform rewrite</td><td><code>v2.0.0</code>: Migrating local SQLite desktop storage to a multi-branch REST API + PostgreSQL architecture.</td></tr>
+    <tr><td><strong>MINOR (1.Y.0)</strong></td><td>Backward-compatible new features, new pricing strategies, or additive database columns/tables</td><td><code>v1.1.0</code>: Adding a seasonal holiday pricing strategy or PDF invoice export for completed bookings.</td></tr>
+    <tr><td><strong>PATCH (1.0.Z)</strong></td><td>Backward-compatible bug fixes, security patches, and performance optimizations</td><td><code>v1.0.1</code>: Fixing an edge case in leap-year date validation or optimizing fleet search filtering.</td></tr>
+  </tbody>
+</table>
+
+<h3>Branching &amp; Release Governance</h3>
+<ul>
+  <li><strong><code>main</code></strong>: Always deployable; every commit on <code>main</code> corresponds to a tested, tagged release build (<code>vX.Y.Z</code>) packaged with <code>scripts/build_release.py</code>.</li>
+  <li><strong><code>develop</code> / Feature Branches (<code>feat/*</code>, <code>fix/*</code>)</strong>: Short-lived branches merged only after passing all unit/integration tests and PEP 8 checks.</li>
+  <li><strong><code>hotfix/*</code></strong>: Branched directly from the production tag for urgent corrective patches and merged back into both <code>main</code> and <code>develop</code>.</li>
+</ul>
+
+<h2>3. Backward Compatibility Strategy</h2>
+<p>
+  Upgrading deployed Car Rental installations must never corrupt existing customer accounts, fleet inventory,
+  or historical booking records. DriveSmart Pro guarantees backward compatibility across three dimensions:
+</p>
+<ol>
+  <li>
+    <strong>Versioned Database Schema Migrations:</strong>
+    <code>DatabaseManager</code> already maintains a persistent <code>schema_migrations(version, applied_at, description)</code>
+    table (currently at <code>SCHEMA_VERSION = 1</code>). Future releases increment <code>SCHEMA_VERSION</code> and
+    execute idempotent, transactional migration steps on startup using an <em>additive-first</em> policy:
+    <ul>
+      <li>New columns must include safe <code>DEFAULT</code> values (e.g., <code>ALTER TABLE cars ADD COLUMN vin TEXT NOT NULL DEFAULT ''</code>).</li>
+      <li>Destructive column drops or renames follow a two-release expand-and-contract cycle with automatic pre-migration backups (<code>car_rental.db.bak</code>).</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Service Interface &amp; DTO Compatibility:</strong>
+    Service methods accept optional keyword parameters with sensible defaults (e.g., <code>add_ons: list[str] | None = None</code>)
+    so existing callers and tests continue functioning without modification. Deprecated methods emit Python
+    <code>DeprecationWarning</code> notices for at least one full <code>MINOR</code> release cycle before removal in a <code>MAJOR</code> release.
+  </li>
+  <li>
+    <strong>Serialization &amp; Stored JSON Compatibility:</strong>
+    Columns storing structured payloads (<code>add_ons_json</code>, <code>fee_notes_json</code>) use defensive
+    <code>json.loads(val or "[]")</code> parsing with fallback defaults so legacy rows deserialize safely under newer application binaries.
+  </li>
+</ol>
+
+<h2>4. Importance of Software Engineering Principles for Long-Term Success</h2>
+<p>
+  Applying rigorous software engineering principles from inception directly reduces Total Cost of Ownership (TCO)
+  and prevents architectural rot over the system's operational lifespan:
+</p>
+<ul>
+  <li><strong>SOLID Principles &amp; Encapsulation:</strong> Domain validation inside <code>Car</code> and <code>Booking</code> properties prevents invalid state from ever entering persistence. Single Responsibility across <code>AuthService</code>, <code>CarService</code>, and <code>BookingService</code> ensures a change in tax rules never risks breaking authentication.</li>
+  <li><strong>Open/Closed &amp; Pattern-Driven Extensibility:</strong> Using <code>PricingStrategy</code> and <code>UserFactory</code> allows new business rules or user roles (e.g., Corporate Fleet Partner) to be added via new classes rather than invasive edits to tested conditional chains.</li>
+  <li><strong>Automated Regression Safety Net:</strong> High-coverage <code>pytest</code> suites backed by isolated in-memory SQLite fixtures give engineers confidence to refactor internals, optimize queries, and ship frequent updates without introducing regressions.</li>
+  <li><strong>Documentation &amp; Coding Standards:</strong> Consistent PEP 8 formatting (<code>ruff</code>), type annotations, and UML blueprints reduce onboarding time for new developers and ensure auditability throughout the software development lifecycle.</li>
+</ul>
+
+</body>
+</html>

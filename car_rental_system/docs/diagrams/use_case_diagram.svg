@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" width="960" height="590" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="960" height="590" fill="#f8fafc" rx="8"/>
+  <text x="480" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">UML Use Case Diagram — DriveSmart Pro Car Rental System</text>
+
+  <!-- System Boundary -->
+  <rect x="195" y="45" width="570" height="525" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="480" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">DriveSmart Pro Car Rental System</text>
+
+  <!-- Customer Actor (Left) -->
+  <circle cx="85" cy="190" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="85" y1="208" x2="85" y2="262" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="55" y1="228" x2="115" y2="228" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="85" y1="262" x2="62" y2="300" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="85" y1="262" x2="108" y2="300" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="85" y="322" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Customer</text>
+
+  <!-- Admin Actor (Right) -->
+  <circle cx="875" cy="240" r="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <line x1="875" y1="258" x2="875" y2="312" stroke="#b91c1c" stroke-width="2"/>
+  <line x1="845" y1="278" x2="905" y2="278" stroke="#b91c1c" stroke-width="2"/>
+  <line x1="875" y1="312" x2="852" y2="350" stroke="#b91c1c" stroke-width="2"/>
+  <line x1="875" y1="312" x2="898" y2="350" stroke="#b91c1c" stroke-width="2"/>
+  <text x="875" y="372" text-anchor="middle" font-size="13" font-weight="bold" fill="#7f1d1d">Administrator</text>
+
+  <!-- IoT Telemetry / Observer System Actor (Right Bottom) -->
+  <rect x="815" y="455" width="120" height="52" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+  <text x="875" y="477" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#065f46">&lt;&lt;system&gt;&gt;</text>
+  <text x="875" y="494" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">EventBus / Telemetry</text>
+
+  <!-- Shared / Auth Use Cases -->
+  <ellipse cx="480" cy="105" rx="125" ry="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="480" y="109" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">UC-01: Register &amp; Login</text>
+
+  <!-- Customer Use Cases -->
+  <ellipse cx="345" cy="168" rx="125" ry="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="345" y="172" text-anchor="middle" font-size="11" fill="#1e293b">UC-02: View &amp; Filter Available Cars</text>
+
+  <ellipse cx="345" cy="230" rx="125" ry="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="345" y="234" text-anchor="middle" font-size="11" fill="#1e293b">UC-03: Book Car &amp; Specify Dates</text>
+
+  <ellipse cx="620" cy="230" rx="125" ry="22" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="620" y="234" text-anchor="middle" font-size="11" fill="#0f766e">UC-04: Calculate Dynamic Fees</text>
+
+  <ellipse cx="345" cy="292" rx="125" ry="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="345" y="296" text-anchor="middle" font-size="11" fill="#1e293b">UC-05: Cancel Pending Booking</text>
+
+  <ellipse cx="345" cy="354" rx="125" ry="22" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="345" y="358" text-anchor="middle" font-size="11" fill="#0f766e">UC-06: Smart Vehicle Recommender</text>
+
+  <ellipse cx="345" cy="416" rx="125" ry="22" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="345" y="420" text-anchor="middle" font-size="11" fill="#0f766e">UC-07: Join Waitlist &amp; View Alerts</text>
+
+  <!-- Admin Use Cases -->
+  <ellipse cx="615" cy="168" rx="125" ry="22" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="615" y="172" text-anchor="middle" font-size="11" fill="#1e293b">UC-08: Add / Update / Delete Cars</text>
+
+  <ellipse cx="615" cy="322" rx="125" ry="22" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="615" y="326" text-anchor="middle" font-size="11" fill="#1e293b">UC-09: Approve / Reject Bookings</text>
+
+  <ellipse cx="615" cy="386" rx="125" ry="22" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="615" y="390" text-anchor="middle" font-size="11" fill="#1e293b">UC-10: Complete Return (+Mileage)</text>
+
+  <ellipse cx="615" cy="468" rx="125" ry="22" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="615" y="472" text-anchor="middle" font-size="11" fill="#065f46">UC-11: Manage Telemetry &amp; Service</text>
+
+  <ellipse cx="475" cy="528" rx="150" ry="22" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="475" y="532" text-anchor="middle" font-size="11" fill="#065f46">UC-12: Dispatch Observer Notifications</text>
+
+  <!-- Associations Customer -->
+  <line x1="115" y1="210" x2="355" y2="108" stroke="#334155" stroke-width="1.3"/>
+  <line x1="115" y1="220" x2="220" y2="168" stroke="#334155" stroke-width="1.3"/>
+  <line x1="115" y1="230" x2="220" y2="230" stroke="#334155" stroke-width="1.3"/>
+  <line x1="115" y1="242" x2="220" y2="292" stroke="#334155" stroke-width="1.3"/>
+  <line x1="115" y1="252" x2="220" y2="354" stroke="#334155" stroke-width="1.3"/>
+  <line x1="115" y1="262" x2="220" y2="416" stroke="#334155" stroke-width="1.3"/>
+
+  <!-- Associations Admin -->
+  <line x1="845" y1="250" x2="605" y2="108" stroke="#334155" stroke-width="1.3"/>
+  <line x1="845" y1="258" x2="740" y2="168" stroke="#334155" stroke-width="1.3"/>
+  <line x1="845" y1="278" x2="740" y2="322" stroke="#334155" stroke-width="1.3"/>
+  <line x1="845" y1="292" x2="740" y2="386" stroke="#334155" stroke-width="1.3"/>
+  <line x1="845" y1="305" x2="740" y2="468" stroke="#334155" stroke-width="1.3"/>
+
+  <!-- Telemetry System associations -->
+  <line x1="815" y1="478" x2="740" y2="468" stroke="#047857" stroke-width="1.3"/>
+  <line x1="815" y1="490" x2="625" y2="528" stroke="#047857" stroke-width="1.3"/>
+
+  <!-- Include / Extend dashed lines -->
+  <line x1="470" y1="230" x2="495" y2="230" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="482" y="220" text-anchor="middle" font-size="9" font-style="italic" fill="#475569">&lt;&lt;include&gt;&gt;</text>
+
+  <line x1="615" y1="408" x2="615" y2="446" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="652" y="430" text-anchor="middle" font-size="9" font-style="italic" fill="#475569">&lt;&lt;extend&gt;&gt;</text>
+</svg>
