@@ -71,6 +71,21 @@ def delete_student(student_id, db_path=None):
     return _run(db_path, operation)
 
 
+def list_students(db_path=None):
+    """Return every student, ordered by id."""
+    def operation(connection):
+        rows = connection.execute(
+            """
+            SELECT id, name, address, age
+            FROM students
+            ORDER BY id
+            """
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+    return _run(db_path, operation)
+
+
 def find_students_by_name(name, db_path=None):
     """Return every student whose name matches, ignoring case."""
     def operation(connection):
@@ -78,10 +93,10 @@ def find_students_by_name(name, db_path=None):
             """
             SELECT id, name, address, age
             FROM students
-            WHERE name = ? COLLATE NOCASE
+            WHERE name LIKE ? COLLATE NOCASE
             ORDER BY id
             """,
-            (name,),
+            (f"%{name}%",),
         ).fetchall()
         return [dict(row) for row in rows]
 

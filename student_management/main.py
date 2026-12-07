@@ -65,19 +65,51 @@ def delete_student():
         print("Student not found.")
 
 
+def format_students(students):
+    """Render student rows as an aligned table."""
+    columns = ("ID", "Name", "Address", "Age")
+    rows = [
+        (
+            str(student["id"]),
+            student["name"],
+            student["address"],
+            str(student["age"]),
+        )
+        for student in students
+    ]
+    widths = [
+        max(len(columns[index]), *(len(row[index]) for row in rows))
+        for index in range(len(columns))
+    ]
+    line = "  ".join(
+        heading.ljust(widths[index]) for index, heading in enumerate(columns)
+    )
+    rule = "  ".join("-" * width for width in widths)
+    body = [
+        "  ".join(value.ljust(widths[index]) for index, value in enumerate(row))
+        for row in rows
+    ]
+    return "\n".join([line, rule, *body])
+
+
+def show_students(students, empty_message):
+    if not students:
+        print(empty_message)
+        return
+    print(format_students(students))
+    label = "student" if len(students) == 1 else "students"
+    print(f"\n{len(students)} {label}")
+
+
 def query_student():
     name = read_required_text("Name: ")
     if name is None:
         return
-    matches = database.find_students_by_name(name)
-    if not matches:
-        print("Student not found.")
-        return
-    for student in matches:
-        print(
-            f"ID: {student['id']}, Name: {student['name']}, "
-            f"Address: {student['address']}, Age: {student['age']}"
-        )
+    show_students(database.find_students_by_name(name), "Student not found.")
+
+
+def list_students():
+    show_students(database.list_students(), "No students found.")
 
 
 def main():
@@ -86,6 +118,7 @@ def main():
         "2": update_student,
         "3": delete_student,
         "4": query_student,
+        "5": list_students,
     }
     while True:
         print()
@@ -94,14 +127,15 @@ def main():
         print("2. Update address and age by ID")
         print("3. Delete a student by ID")
         print("4. Query a student by name")
-        print("5. Quit")
+        print("5. List all students")
+        print("6. Quit")
         choice = prompt("Choose an option: ")
-        if choice == "5":
+        if choice == "6":
             print("Goodbye.")
             return
         action = actions.get(choice)
         if action is None:
-            print("Choose a number from 1 to 5.")
+            print("Choose a number from 1 to 6.")
             continue
         action()
 
